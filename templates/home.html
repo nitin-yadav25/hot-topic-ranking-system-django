@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hot Topics</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: white;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 32px;
+            letter-spacing: 1px;
+        }
+
+        .header-btn {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #16a34a, #22c55e);
+            color: white;
+            padding: 12px 22px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 10px #22c55e;
+        }
+
+        .card {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 22px;
+            margin-top: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+            transition: 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            margin: 0 0 10px 0;
+        }
+
+        .category {
+            color: #38bdf8;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .likes {
+            color: #facc15;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .like-btn {
+            background: linear-gradient(45deg, #2563eb, #3b82f6);
+            padding: 8px 14px;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            margin-left: 10px;
+            transition: 0.3s ease;
+        }
+
+        .like-btn:hover {
+            box-shadow: 0 0 10px #3b82f6;
+            transform: scale(1.05);
+        }
+
+        .empty {
+            text-align: center;
+            margin-top: 40px;
+            color: #94a3b8;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🔥 Top 5 Hot Topics</h1>
+
+    <div class="header-btn">
+        <a href="{% url 'add_post' %}" class="btn">+ Add Post</a>
+    </div>
+
+    {% if posts %}
+        {% for post in posts %}
+            <div class="card">
+                <h3>{{ post.title }}</h3>
+                <div class="category">Category: {{ post.category.name }}</div>
+                <p>{{ post.content }}</p>
+                <div class="likes">
+                    ❤️ {{ post.likes }} Likes
+                    <a href="{% url 'like_post' post.id %}" class="like-btn">Like</a>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty">No posts yet.</div>
+    {% endif %}
+</div>
+
+</body>
+</html>
